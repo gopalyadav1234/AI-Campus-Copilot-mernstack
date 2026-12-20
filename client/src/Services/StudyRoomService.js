@@ -2,7 +2,7 @@
 import { io } from "socket.io-client";
 
 // Backend server ka URL
-const SOCKET_URL = "http://localhost:5000";
+const SOCKET_URL = "https://ai-campus-copilot-mernstack.onrender.com";
 
 // Socket connection create kiya
 const socket = io(SOCKET_URL, {
