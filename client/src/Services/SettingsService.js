@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000/api/settings";
+const API_URL = "https://ai-campus-copilot-mernstack.onrender.com/api/settings";
 
 // Local storage se login token lena
 const getToken = () => {
