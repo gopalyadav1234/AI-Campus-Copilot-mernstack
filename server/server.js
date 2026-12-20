@@ -1,4 +1,12 @@
 
+import dns from "node:dns";
+
+// Google DNS configure
+dns.setServers([
+  "8.8.8.8",
+  "8.8.4.4"
+]);
+
 import "dotenv/config";
 
 import express from "express";
@@ -32,9 +40,36 @@ const app = express();
 
 const server = http.createServer(app);
 
+// Allowed frontend URLs
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://ai-campus-copilot-mernstack.vercel.app"
+];
+
 // CORS configuration
 app.use(cors({
-  origin: process.env.CLIENT_URL
+  origin: function (origin, callback) {
+
+    // Requests without origin (e.g. Postman)
+    if (!origin) {
+      return callback(null, true);
+    }
+
+    if (allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(new Error("Not allowed by CORS"));
+  },
+  methods: [
+    "GET",
+    "POST",
+    "PUT",
+    "PATCH",
+    "DELETE",
+    "OPTIONS"
+  ],
+  credentials: true
 }));
 
 app.use(express.json());
@@ -42,8 +77,9 @@ app.use(express.json());
 // Socket.IO setup
 const io = new Server(server, {
   cors: {
-    origin: process.env.CLIENT_URL,
-    methods: ["GET", "POST"]
+    origin: allowedOrigins,
+    methods: ["GET", "POST"],
+    credentials: true
   }
 });
 
