@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000/api/study";
+const API_URL = "https://ai-campus-copilot-mernstack.onrender.com/api/study";
 
 const getToken = () => localStorage.getItem("token");
 
