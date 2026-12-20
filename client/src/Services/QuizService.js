@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000/api/quizzes";
+const API_URL = "https://ai-campus-copilot-mernstack.onrender.com/api/quizzes";
 
 // Login token lene ke liye
 const getToken = () => localStorage.getItem("token");
