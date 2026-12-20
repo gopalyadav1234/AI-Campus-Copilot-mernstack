@@ -3393,4 +3393,284 @@ body {
 }
 
 
+/* =================================
+   GLOBAL MOBILE RESPONSIVENESS
+================================= */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.main-area {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+.page-content {
+  width: 100%;
+  min-width: 0;
+  margin-left: 0;
+  padding: 30px;
+  overflow-x: hidden;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 220px;
+  }
+
+  .navbar {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .page-content {
+    padding: 22px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  /* Sidebar mobile par top navigation ban jayega */
+  .sidebar {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    max-height: 180px;
+    padding: 15px;
+    overflow: hidden;
+    border-right: none;
+    border-bottom: 1px solid #7C3AED;
+  }
+
+  .sidebar h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    padding-left: 5px;
+  }
+
+  .sidebar nav {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 8px;
+    white-space: nowrap;
+  }
+
+  .menu-item {
+    flex-shrink: 0;
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .main-area {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .navbar {
+    width: 100%;
+    height: auto;
+    min-height: 65px;
+    margin-left: 0;
+    padding: 12px 15px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .navbar h3 {
+    font-size: 14px;
+  }
+
+  .nav-right {
+    gap: 12px;
+  }
+
+  .page-content {
+    width: 100%;
+    margin-left: 0;
+    padding: 18px 14px;
+  }
+
+  /* Common grids */
+  .cards,
+  .study-overview,
+  .analytics-stats,
+  .placement-stats,
+  .resources-grid,
+  .placement-grid,
+  .analytics-chart-grid,
+  .analytics-bottom-grid,
+  .resume-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Common page headings */
+  .chat-header,
+  .resume-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* Common banners */
+  .quiz-banner,
+  .resources-banner,
+  .placement-banner,
+  .interview-banner {
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+  /* Prevent wide content */
+  .analytics-box,
+  .resume-form,
+  .resume-preview,
+  .quiz-form,
+  .interview-form {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Tables and long text */
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  pre,
+  code {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .page-content {
+    padding: 14px 10px;
+  }
+
+  .navbar {
+    align-items: flex-start;
+  }
+
+  .navbar h3 {
+    max-width: 100%;
+    font-size: 13px;
+  }
+
+  .nav-right {
+    gap: 10px;
+  }
+
+  .logout-btn {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .sidebar {
+    padding: 12px 10px;
+  }
+
+  .sidebar h2 {
+    font-size: 16px;
+  }
+
+  .menu-item {
+    padding: 9px;
+    font-size: 12px;
+  }
+
+  .dashboard,
+  .chat-box,
+  .analytics-box {
+    min-width: 0;
+  }
+}
+
+
+
+
+
+
+
+/* FIX DESKTOP SIDEBAR OVERLAP */
+
+@media (min-width: 769px) {
+
+  .layout {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100vh;
+    z-index: 100;
+  }
+
+  .main-area {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    min-width: 0;
+    flex: 1;
+  }
+
+  .navbar {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .page-content {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    min-width: 0;
+    padding: 30px;
+    box-sizing: border-box;
+  }
+
+}
+
 
